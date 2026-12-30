@@ -6,16 +6,17 @@
 <title>Saravana Magesh Sathyanarayanan | Test Engineer | Binghamton University M.S.</title>
 <meta name="google-site-verification" content="GdZnVPsJCJ0rSu5brRrA1DFKs5eG16g1k9qVQLbg_eg">
 <link rel="canonical" href="https://sar-ava.github.io/">
-<meta name="claude:search" content="Portfolio website of Saravana Magesh Sathyanarayanan, a hardware test engineer. A clean, single-column grey and white page with a small animated robot inspection cell, detailed work experience, research publications, expandable projects, a downloadable resume and contact links. Also called a personal site, online resume or engineering portfolio.">
+<meta name="claude:search" content="Portfolio website of Saravana Magesh Sathyanarayanan, a hardware test engineer. A clean grey and white page that links to an interactive 3D home lab, with detailed work experience, research publications, expandable projects, a downloadable resume and contact links. Also called a personal site, online resume or engineering portfolio.">
 <meta name="description" content="Saravana Magesh Sathyanarayanan is a test engineer at Penguin Solutions with an M.S. in Industrial and Systems Engineering from Binghamton University. Work, research, projects and resume.">
 <meta property="og:title" content="Saravana Magesh Sathyanarayanan, Test Engineer">
 <meta property="og:description" content="Inspection cells, board debug and Python test automation.">
+<meta property="og:image" content="https://sar-ava.github.io/home-center/preview.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181818'/%3E%3Cpath d='M6 11h20v10H6z' fill='%23fff'/%3E%3Cpath d='M9 14h3v4H9zm5.500 0h3v4h-3zm5.500 0h3v4h-3z' fill='%23181818'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#181818,#f0f0f0);--soft:light-dark(#5c5c5c,#acacac);--line:light-dark(#e0e0e0,#343434);--pale:light-dark(#f4f4f4,#202020);--a:light-dark(#d4d4d4,#4a4a4a);--b:light-dark(#a8a8a8,#6e6e6e)}
+:root{color-scheme:light dark;--bg:light-dark(#ececeb,#17191e);--card:light-dark(#fff,#212226);--ink:light-dark(#181818,#f0f0f0);--soft:light-dark(#565656,#b6b6b6);--line:light-dark(#dcdcdc,#3b3c42);--pale:light-dark(#f4f4f4,#202020);--a:light-dark(#d4d4d4,#4a4a4a);--b:light-dark(#a8a8a8,#6e6e6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
@@ -27,41 +28,39 @@ h2{font-size:24px;line-height:1.2;font-weight:600}h3{font-size:18px;font-weight:
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--b)}a:hover{text-decoration-color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 nav{display:flex;gap:8px 24px;flex-wrap:wrap;padding:20px 0}nav a{text-decoration:none;padding:8px 0;color:var(--soft)}nav a:hover{color:var(--ink)}nav a:first-child{margin-right:auto;color:var(--ink);font-weight:600}
-header{padding:clamp(32px,6vw,72px) 0 0}
+header{padding:clamp(24px,3.5vw,40px) 0 0}
 header p{font-size:19px;max-width:58ch;margin:18px 0 22px;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:4px 26px}.links a{padding:9px 0}
-#cell{display:block;width:100%;background:var(--pale);border-radius:8px;margin-top:44px}
-.cap{font-size:15px;color:var(--soft);margin-top:10px}
-section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 40px;padding:56px 0;border-top:1px solid var(--line)}
-.first{margin-top:56px}h4{margin:30px 0 6px;font-size:17px;font-weight:600}.job p:not(.when),article p:not(.when){max-width:64ch}.co{font-size:21px}article+article{margin-top:32px}article+p{margin-top:28px}article h3{max-width:34em}article .when{margin-bottom:4px}
+#home{display:block;position:relative;max-width:820px;margin:28px auto 0;text-decoration:none}
+#home img{display:block;width:100%;height:auto}
+#visit{position:absolute;right:0;top:3%;background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 16px;font-weight:600;line-height:1.3;animation:nudge 1.1s ease-in-out .6s 4}
+#visit svg{position:absolute;right:62%;top:calc(100% + 5px);width:46px;height:46px;color:var(--ink)}
+#home:hover #visit{opacity:.85}
+@keyframes nudge{50%{transform:translate(-7px,7px)}}
+section{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px 40px;padding:36px 40px;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+#contact{margin-bottom:40px}.first{margin-top:36px}h4{margin:30px 0 6px;font-size:17px;font-weight:600}.job p:not(.when),article p:not(.when){max-width:64ch}.co{font-size:21px}article+article{margin-top:32px}article+p{margin-top:28px}article h3{max-width:34em}article .when{margin-bottom:4px}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px}.btn:hover{opacity:.85}#resume h4+dl{margin-top:8px}
 .job+.job{margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}.when{color:var(--soft);font-size:15.5px}
 ul{padding-left:1.1em;margin-top:10px}li{margin:.45em 0;max-width:64ch}li::marker{color:var(--b)}
-details{border-bottom:1px solid var(--line)}details:first-child summary{padding-top:0}
+details{border-bottom:1px solid var(--line)}details:first-child summary{padding-top:0}details:last-child{border:0}
 summary{display:flex;gap:16px;justify-content:space-between;cursor:pointer;padding:18px 0;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:24px;line-height:1.1;color:var(--soft);flex:none}[open]>summary::after{content:"−"}
 summary span{display:block;color:var(--soft);font-weight:400;font-size:16px;margin-top:3px}
 details ul{margin:0 0 22px}
 dl div{padding:0 0 16px}dt{font-weight:600}dd{color:var(--soft)}
-@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);padding:44px 0}nav a:first-child{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);padding:26px 20px}.w{padding:0 16px}#home{padding-top:34px;margin-top:18px}#visit{top:0;font-size:15px;padding:8px 12px}#visit svg{width:34px;height:34px}nav a:first-child{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#visit{animation:none}}
 </style>
 </head>
 <body>
 <div class="w">
-<nav aria-label="Main"><a href="#top">Saravana M. S.</a><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#top">Saravana M. S.</a><a href="home-center/">Home Center</a><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
 <main>
 <header id="top">
  <h1>Saravana Magesh Sathyanarayanan</h1>
  <p>Test engineer at Penguin Solutions. I keep a robot-and-vision inspection cell running in production, debug memory and ASIC boards, and turn repetitive debug work into Python tools.</p>
  <div class="links"><a href="mailto:ssathyanaray4@binghamton.edu">Email</a><a href="https://www.linkedin.com/in/saravanamagesh-s-6b1261260/">LinkedIn</a><a href="https://github.com/Sar-ava">GitHub</a><a href="https://www.researchgate.net/profile/Saravanamagesh-Sathyanarayanan-2/research">ResearchGate</a><a href="Saravana_Magesh_Sathyanarayanan_Resume.pdf" download>Download resume</a></div>
- <svg id="cell" viewBox="0 60 960 330" role="img" aria-label="Robot arm moving a memory module from a tray, past a camera, to an output tray">
-  <path d="M60 350H900" stroke="var(--b)" stroke-width="2"/>
-  <path d="M170 336h140v14H170zM650 336h140v14H650z" fill="var(--a)"/>
-  <path d="M720 60v42" stroke="var(--b)" stroke-width="6"/><rect x="694" y="98" width="52" height="34" rx="4" fill="var(--ink)"/><path id="beam" d="M706 132h28l44 88H662z" fill="var(--a)" opacity=".4"/>
-  <path d="M456 350l10-36h28l10 36z" fill="var(--b)"/><g id="arm"></g>
- </svg>
- <p class="cap">A simplified version of the inspection cell I work on: pick, inspect, place.</p>
+ <a id="home" href="home-center/"><picture><source srcset="home-center/room-night.webp" media="(prefers-color-scheme:dark)"><img src="home-center/room-day.webp" width="1640" height="1280" alt="3D home lab with an inspection robot, test bench, servers, desk, bookshelf and electric scooter"></picture><span id="visit">Visit my Home Center<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 3C40 22 28 36 7 40M18 31 6 40l14 4"/></svg></span></a>
 </header>
 <section id="work" class="first"><h2>Work</h2><div>
  <div class="job"><h3 class="co">Test Engineer, Penguin Solutions</h3><p class="when">Full-time · Jul 2026 to present · Newark, CA</p>
@@ -115,27 +114,5 @@ dl div{padding:0 0 16px}dt{font-weight:600}dd{color:var(--soft)}
 </main>
 <section id="contact"><h2>Contact</h2><div><p>I'm looking for a test, validation, reliability or manufacturing engineering role.</p><div class="links" style="margin-top:10px"><a href="mailto:ssathyanaray4@binghamton.edu">ssathyanaray4@binghamton.edu</a><a href="https://www.linkedin.com/in/saravanamagesh-s-6b1261260/">LinkedIn</a><a href="https://github.com/Sar-ava">GitHub</a><a href="https://www.researchgate.net/profile/Saravanamagesh-Sathyanarayanan-2/research">ResearchGate</a></div></div></section>
 </div>
-<script>
-{
-const $=i=>document.getElementById(i),A=165,B=155,S=[480,312];
-// waypoints: [x, y, seconds to reach, holding a module]
-const P=[[480,170,1.6,0],[240,215,1.6,0],[240,286,.8,0],[240,215,.8,1],[720,178,2.4,1],[720,178,1.4,1],[720,286,1.2,1],[720,215,.8,0]];
-const chip=(x,y)=>`<g transform="translate(${x-46} ${y})"><rect width="92" height="26" rx="2" fill="var(--ink)"/>${[7,23,39,55,71].map(a=>`<rect x="${a}" y="6" width="13" height="12" fill="var(--b)"/>`).join('')}</g>`;
-function draw(x,y,h,scan){
- const dx=x-S[0],dy=y-S[1],d=Math.min(Math.hypot(dx,dy),A+B-1),q=Math.atan2(dy,dx),c=Math.acos((A*A+d*d-B*B)/(2*A*d)),g=q+c*bend,
- ex=S[0]+A*Math.cos(g),ey=S[1]+A*Math.sin(g),J=(a,b)=>`<circle cx="${a}" cy="${b}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
- $('arm').innerHTML=(h?chip(x,y+24):chip(240,310))+`<path d="M${S} L${ex} ${ey} L${x} ${y}" fill="none" stroke="var(--b)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`+J(...S)+J(ex,ey)+J(x,y)+`<path d="M${x} ${y+13}v7m-30 10v-10h60v10" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
- $('beam').setAttribute('opacity',scan?1:.4);
-}
-let bend=-1,i=5,t=0,last=0,seen=true;
-const frame=()=>{const a=P[(i+7)%8],b=P[i];let k=Math.min(t/b[2],1);k=k*k*(3-2*k);const x=a[0]+(b[0]-a[0])*k;
- bend=Math.max(-1,Math.min(1,(480-x)/120));draw(x,a[1]+(b[1]-a[1])*k,b[3],i==5)};
-frame();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe($('cell'));
- const loop=n=>{const dt=Math.min((n-last)/1000,.05);last=n;if(seen){t+=dt;if(t>=P[i][2]){t=0;i=(i+1)%8}frame()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
-}
-}
-</script>
 </body>
 </html>

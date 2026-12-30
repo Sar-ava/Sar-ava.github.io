@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Center | Saravana Magesh Sathyanarayanan</title>
+<meta name="description" content="A 3D home lab you can explore. Each object opens a piece of Saravana Magesh Sathyanarayanan's work, research and projects.">
+<link rel="canonical" href="https://sar-ava.github.io/home-center/">
+<meta property="og:title" content="Home Center: explore Saravana's work in 3D">
+<meta property="og:description" content="A small 3D lab that follows California time. Click an object to see the work behind it.">
+<meta property="og:image" content="https://sar-ava.github.io/home-center/preview.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181818'/%3E%3Cpath d='M6 11h20v10H6z' fill='%23fff'/%3E%3Cpath d='M9 14h3v4H9zm5.500 0h3v4h-3zm5.500 0h3v4h-3z' fill='%23181818'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<style>
+:root{--ink:#181818;--soft:#565656;--card:#fff;--line:#dcdcdc;--bg:#ececec;color-scheme:light}
+body.dark{--ink:#f2f2f2;--soft:#b6b6b6;--card:#212226;--line:#3b3c42;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow:hidden}
+h1,h2,p,ul{margin:0}a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom;cursor:grab}
+#scene.hit{cursor:pointer}#scene.drag{cursor:grabbing}
+.top{position:fixed;left:28px;top:22px;max-width:340px;pointer-events:none}
+.top a{pointer-events:auto;display:inline-block;padding:6px 0;color:var(--soft)}
+h1{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:6px 0}
+.top p{color:var(--soft)}
+#tags{position:fixed;inset:0;pointer-events:none;transition:opacity .25s}
+#tags button{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:14.5px;font-weight:500}
+#tags button:hover{border-color:var(--ink)}
+.away .top,.away .clock{visibility:hidden}.away #tags{opacity:0;visibility:hidden}
+.clock{position:fixed;left:28px;bottom:24px}
+#now{font-weight:600}#doing{color:var(--soft)}
+#times{display:flex;margin-top:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);width:max-content}
+#times button{border:0;background:none;padding:8px 14px;font-size:14.5px}#times button+button{border-left:1px solid var(--line)}
+#times button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#times button:focus-visible{outline-offset:-4px}
+#panel{position:fixed;right:28px;top:50%;translate:0 -50%;width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 56px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 26px}
+#panel[hidden]{display:none}
+#panel h2{font-size:22px;line-height:1.25;font-weight:600;padding-right:44px}
+#panel .sub{color:var(--soft);font-size:15px;margin:4px 0 12px}
+#panel ul{padding-left:1.1em;margin:10px 0 0}#panel li{margin:.45em 0}#panel li::marker{color:var(--soft)}
+#panel .go{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}#panel .go a{padding:6px 0}
+#x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;border-radius:6px}
+.act{margin-top:14px;background:var(--ink);color:var(--card);border:0;border-radius:6px;padding:10px 16px;font-weight:600}
+#verdict{margin-top:10px;color:var(--soft);font-size:15px;min-height:1.5em}
+#list{display:none}
+.flat{overflow:auto}.flat #scene,.flat #tags,.flat .clock{display:none}.flat .top{position:static;padding:22px 28px}
+.flat #list{display:block;padding:0 28px 40px}
+#list ul{padding:0;list-style:none}#list a{display:inline-block;padding:9px 0}
+@media(max-width:760px){
+ .top{left:18px;top:12px;right:18px}h1{font-size:25px;margin:0 0 4px}
+ .clock{left:18px;right:18px;bottom:16px}
+ #times{width:100%}#times button{flex:1;padding:10px 4px}
+ #tags{inset:auto 0 142px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 14px}
+ #tags button{position:static;transform:none!important;padding:8px 12px}
+ #panel{left:0;right:0;top:auto;bottom:0;translate:none;width:100%;max-height:56dvh;border-radius:12px 12px 0 0;border-width:1px 0 0;padding:20px 20px 26px}
+}
+@media(max-height:560px) and (min-width:761px){.top p{display:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="top"><a href="../">Back to portfolio</a><h1>Home Center</h1><p id="hint">My work as a home lab. Pick an object, or drag to look around.</p></div>
+<div id="tags" role="group" aria-label="Objects in the lab"></div>
+<div class="clock"><p id="now"></p><p id="doing"></p><div id="times" role="group" aria-label="Time of day"></div></div>
+<aside id="panel" hidden tabindex="-1" aria-labelledby="pt"></aside>
+<nav id="list" aria-label="Portfolio sections"><ul><li><a href="../#work">Work</a></li><li><a href="../#research">Research</a></li><li><a href="../#projects">Projects</a></li><li><a href="../#resume">Resume</a></li><li><a href="../#contact">Contact</a></li></ul></nav>
+<noscript><style>#scene,#tags,.clock{display:none}#list{display:block;padding:170px 28px}</style></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
