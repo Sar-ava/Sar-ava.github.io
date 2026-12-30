@@ -115,8 +115,8 @@ cyl(cell, .05, .05, .5, MID, 2.3, TOP + .25, 0); const okL = cyl(cell, .09, .09,
 // arm: yaw base, two links solved with the cosine rule, wrist kept vertical
 const B = [0, -.45], SH = .62, L1 = 1.25, L2 = 1.2, TOOL = .42, yaw = group(B[0], TOP, B[1], 0, cell); cyl(yaw, .3, .36, .2, DARK, 0, .1, 0); cyl(yaw, .22, .24, .42, LIGHT, 0, .4, 0);
 const joint = g => { const c = cyl(g, .19, .19, .42, DARK, 0, 0, 0); c.rotation.x = Math.PI / 2; }; const link = (g, l) => { const c = cyl(g, .125, .14, l, WHITE, l / 2, 0, 0); c.rotation.z = -Math.PI / 2; };
-const s1 = group(0, SH, 0, 0, yaw); joint(s1); link(s1, L1); const s2 = group(L1, 0, 0, 0, s1); joint(s2); link(s2, L2); const s3 = group(L2, 0, 0, 0, s2); joint(s3); const w = cyl(s3, .09, .09, .26, MID, .18, 0, 0); w.rotation.z = Math.PI / 2; const hand = box(s3, .08, .14, .62, DARK, .33, 0, 0, .02); for (const z of [-.26, .26]) box(s3, .14, .09, .05, INK, .42, 0, z, .01);
-function reach(x, y, z) { const dx = x - B[0], dz = z - B[1], r = Math.hypot(dx, dz), h = y + TOOL - TOP - SH, d = Math.min(Math.hypot(r, h), L1 + L2 - .01), a = Math.atan2(h, r) + Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)), b = Math.acos((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)) - Math.PI; yaw.rotation.y = -Math.atan2(dz, dx); s1.rotation.z = a; s2.rotation.z = b; s3.rotation.z = -a - b - Math.PI / 2; }
+const s1 = group(0, SH, 0, 0, yaw); joint(s1); link(s1, L1); const s2 = group(L1, 0, 0, 0, s1); joint(s2); link(s2, L2); const s3 = group(L2, 0, 0, 0, s2); joint(s3); const w = cyl(s3, .09, .09, .26, MID, .18, 0, 0); w.rotation.z = Math.PI / 2; const grip = group(0, 0, 0, 0, s3), hand = box(grip, .08, .14, .62, DARK, .33, 0, 0, .02); for (const z of [-.26, .26]) box(grip, .14, .09, .05, INK, .42, 0, z, .01);
+function reach(x, y, z) { const dx = x - B[0], dz = z - B[1], r = Math.hypot(dx, dz), h = y + TOOL - TOP - SH, d = Math.min(Math.hypot(r, h), L1 + L2 - .01), a = Math.atan2(h, r) + Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)), b = Math.acos((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)) - Math.PI; yaw.rotation.y = -Math.atan2(dz, dx); s1.rotation.z = a; s2.rotation.z = b; s3.rotation.z = -a - b - Math.PI / 2; grip.rotation.x = yaw.rotation.y; /* keeps the module square to the trays */ }
 const LOW = TOP + .16, UP = TOP + 1.05, SCAN = TOP + .72;
 let wantBad = false, isBad = false, step = 0, st = 0;
 const at = (p, y) => [p[0], y, p[1]], path = () => { const o = isBad ? BAD : OUT; return [[at(EYE, UP), 1, 0], [at(IN, UP), 1.2, 0], [at(IN, LOW), .7, 0], [at(IN, UP), .7, 1], [at(EYE, SCAN), 1.4, 1], [at(EYE, SCAN), 1.5, 1], [at(o, UP), 1.5, 1], [at(o, LOW), .7, 1], [at(o, UP), .7, 2]]; };
@@ -125,7 +125,7 @@ function robot(dt) {
   st += dt; let P = path(); if (st >= P[step][1]) { st = 0; step = (step + 1) % 9; if (step == 1) { isBad = wantBad; wantBad = false; scar.visible = isBad; } if (step == 6) say(isBad ? 'Result: defect. Sent to the red reject tray.' : 'Result: pass.'); P = path(); }
   // move in polar space so the arm swings around its base instead of through it
   const k = ease(Math.min(st / P[step][1], 1)), a = polar(P[(step + 8) % 9][0]), b = polar(P[step][0]); let da = b[0] - a[0]; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; const an = a[0] + da * k, r = lerp(a[1], b[1], k), x = B[0] + Math.cos(an) * r, z = B[1] + Math.sin(an) * r, y = lerp(a[2], b[2], k);
-  reach(x, y, z); const held = P[step][2], o = isBad ? BAD : OUT; if (held == 1) { part.position.set(x, y - .02, z); part.rotation.y = -an + Math.PI / 2; } else if (held == 2) part.position.set(o[0], LOW - .02, o[1]); else { part.position.set(IN[0], LOW - .02, IN[1]); part.rotation.y = -Math.atan2(IN[1] - B[1], IN[0] - B[0]) + Math.PI / 2; }
+  reach(x, y, z); const held = P[step][2], o = isBad ? BAD : OUT; if (held == 1) { part.position.set(x, y - .02, z); } else if (held == 2) part.position.set(o[0], LOW - .02, o[1]); else { part.position.set(IN[0], LOW - .02, IN[1]); }
   const scan = step == 5; beam.material.opacity = scan ? .28 : 0; ring.material.emissiveIntensity = scan ? 2.5 : .3; const done = step > 5; okL.material.emissiveIntensity = done && !isBad ? 1.6 : .08; noL.material.emissiveIntensity = done && isBad ? 1.8 : .08;
 }
 function say(t) { const v = $('verdict'); if (v) v.textContent = t; }
@@ -216,9 +216,12 @@ tick(); size(); light(1); robot(0); document.fonts?.ready.then(() => { wb.go(0);
 addEventListener('resize', () => { size(); if (still) jump(); });
 setInterval(() => { tick(); if (still) jump(); }, 20000);
 if (still) { step = 5; st = .7; robot(0); jump(); $('times').addEventListener('click', jump); return; }
-let last = 0, slow = 0;
+let last = 0, slow = 0, avg = 16, frames = 0; renderer.shadowMap.autoUpdate = false;
 renderer.setAnimationLoop(n => {
-  const dt = Math.min((n - last) / 1000, .05), t = n / 1000; last = n; const k = 1 - Math.exp(-dt * 5);
+  const dt = Math.min((n - last) / 1000, .05), t = n / 1000; avg = lerp(avg, Math.min(n - last, 100), .03); last = n;
+  renderer.shadowMap.needsUpdate = ++frames % 2 == 0; // shadows at half rate
+  if (frames % 90 == 0 && avg > 22 && renderer.getPixelRatio() > 1) renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); // slower machine: draw fewer pixels
+  const k = 1 - Math.exp(-dt * 5);
   az = lerp(az, azT, k); tilt = lerp(tilt, tiltT, k); zoom = lerp(zoom, zoomT, k); look.lerp(lookT, k); off[0] = lerp(off[0], offT[0], k); off[1] = lerp(off[1], offT[1], k); light(1 - Math.exp(-dt * 3)); robot(dt);
   if (t - slow > .06) { slow = t; scope.go(t); code.go(t * 1.2); leds.forEach((l, i) => l.material.emissiveIntensity = i % 4 ? (Math.sin(t * (2 + i % 7) + i * 9) > -.2 ? 1.3 : .1) : .8); }
   if (pose == 'desk') { aL.rotation.x = -1.2 + Math.sin(t * 9) * .05; aR.rotation.x = -1.2 + Math.cos(t * 11) * .05; } else if (pose == 'coffee') aR.rotation.x = -1.5 - Math.max(0, Math.sin(t * .8)) * .5; else if (pose == 'cell') hd.rotation.y = Math.sin(t * .6) * .3;
