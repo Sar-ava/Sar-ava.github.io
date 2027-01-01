@@ -81,12 +81,22 @@ dl div{padding:0 0 16px}dt{font-weight:600}dd{color:var(--soft)}
  <p><a href="https://www.researchgate.net/profile/Saravanamagesh-Sathyanarayanan-2/research">See all my research on ResearchGate</a></p>
 </div></section>
 <section id="projects"><h2>Projects</h2><div>
- <details open><summary><h3>HILBench<span>Simulated test station for a Raspberry Pi Pico sensor board</span></h3></summary><ul>
+ <details open><summary><h3>DIMM Debug Assistant<span>Python tool that guides operators through failed memory modules</span></h3></summary><ul>
+  <li>Scan a failed module and it reads the latest test log and shows the debug steps.</li>
+  <li>If rework is needed, it works out which part to replace and looks up the part number.</li>
+  <li>Written in Python, with the debug steps kept in Excel. The public version uses made-up sample data.</li>
+  <li><a href="https://github.com/Sar-ava/dimm-debug-assistant">See the code on GitHub</a></li></ul></details>
+ <details open><summary><h3>Memory module test benches<span>Concept designs for testing DDR5 modules</span></h3></summary><ul>
+  <li>Designed five benches: functional test, burn-in, signal integrity, power cycling and optical inspection.</li>
+  <li>Made a CAD model and a Python simulation for each one.</li>
+  <li>These are concept designs. The results are simulated, and nothing has been built yet.</li>
+  <li><a href="https://github.com/Sar-ava/memory-module-test-benches">See the designs on GitHub</a></li></ul></details>
+ <details><summary><h3>HILBench<span>Simulated test station for a Raspberry Pi Pico sensor board</span></h3></summary><ul>
   <li>Runs a full production test flow in Python: functional test, calibration, Gauge R&amp;R, test coverage and thermal-cycling reliability.</li>
   <li>Includes C++ firmware for the Pico, with its command protocol unit-tested on a PC and compiled automatically on GitHub.</li>
   <li>Calibration cut the simulated Gauge R&amp;R from 58.3% to 4.8% of tolerance. All results are simulated; the hardware is designed but not built yet.</li>
   <li><a href="https://github.com/Sar-ava/hilbench">See the code on GitHub</a></li></ul></details>
- <details open><summary><h3>serverval<span>Server and memory validation toolkit in Python</span></h3></summary><ul>
+ <details><summary><h3>serverval<span>Server and memory validation toolkit in Python</span></h3></summary><ul>
   <li>Checks each server against its requirements: memory population, speed, ECC and PCIe link.</li>
   <li>Runs stress-ng, memtester and fio while watching memory errors and temperature.</li>
   <li>Reads kernel logs to classify the failure and tell a bad DIMM from a bad slot.</li>
